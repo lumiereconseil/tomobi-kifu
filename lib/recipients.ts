@@ -45,6 +45,12 @@ export type Recipient = {
    * charged a reduced 5% fee. Copy an existing entry and set this to launch a new appeal.
    */
   emergency?: { since: string };
+  /**
+   * Last day (YYYY-MM-DD, Japan time) the recipient accepts gifts. From the next day the
+   * recipient leaves every list, and its page says the appeal has closed. The site rebuilds
+   * every night, so closing needs no manual step.
+   */
+  closesOn?: string;
   /** A company matching gifts to this recipient. */
   matching?: { sponsor: Localized; capJpy?: number };
   /**
@@ -852,6 +858,7 @@ const listed: Recipient[] = [
     ...referral,
     payment: { mode: "external", url: "https://www.jrc.or.jp/contribute/help/2026nepal/", via: { ja: "団体の公式寄付ページ", en: "the organisation's official donation page" } },
     emergency: { since: "2026-08-26" },
+    closesOn: "2026-11-30",
     emoji: "⛑️",
   },
 
@@ -1344,6 +1351,7 @@ const listed: Recipient[] = [
     ...referral,
     payment: { mode: "external", url: "https://akaihane-fukui.jp/88.html", via: { ja: "団体の公式寄付ページ", en: "the organisation's official donation page" } },
     emergency: { since: "2026-08-27" },
+    closesOn: "2026-11-30",
     emoji: "🪶",
   },
   // Welfare organisations added 2026-10-15 after checking each official page that day.
@@ -1620,6 +1628,7 @@ const listed: Recipient[] = [
     taxDeductible: true,
     payment: { mode: "external", url: "https://www.city.chiba.jp/hokenfukushi/kenkofukushi/chiikifukushi/r8chibagouugiennkin.html", via: { ja: "自治体の公式寄附ページ", en: "the municipality's official donation page" } },
     emergency: { since: "2026-08-21" },
+    closesOn: "2026-11-30",
     emoji: "🏙️",
   },
   // verified 2026-10-15: https://www.jrc.or.jp/contribute/help/20260821/
@@ -2355,8 +2364,22 @@ const listed: Recipient[] = [
   },
 ];
 
-export const recipients: Recipient[] =
+/** Every recipient, including appeals that have closed (their pages stay up with a notice). */
+export const allRecipients: Recipient[] =
   process.env.NEXT_PUBLIC_DEMO_SAMPLES === "1" ? [...listed, ...sampleRecipients] : listed;
+
+/** Today's date in Japan as YYYY-MM-DD. */
+export function todayInJapan(now: Date = new Date()): string {
+  return new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/** True once the recipient's last day (Japan time) has passed. */
+export function isClosed(r: Recipient, now: Date = new Date()): boolean {
+  return r.closesOn != null && todayInJapan(now) > r.closesOn;
+}
+
+/** Recipients still accepting gifts: the ones shown in lists. */
+export const recipients: Recipient[] = allRecipients.filter((r) => !isClosed(r));
 
 /**
  * Listing order (Masa, 2026-10-13): disaster-affected areas and welfare facilities in Japan
@@ -2382,5 +2405,5 @@ export function isDirect(r: Recipient): boolean {
 }
 
 export function getRecipient(slug: string): Recipient | undefined {
-  return recipients.find((r) => r.slug === slug);
+  return allRecipients.find((r) => r.slug === slug);
 }

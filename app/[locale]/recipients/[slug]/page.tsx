@@ -10,7 +10,7 @@ import { Progress } from "@/components/Progress";
 import { formatMoney, limits, platformFeePercent } from "@/lib/donation";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { getStore } from "@/lib/db";
-import { getRecipient, isDirect, type Recipient } from "@/lib/recipients";
+import { getRecipient, isClosed, isDirect, type Recipient } from "@/lib/recipients";
 import { recipientsWithStats } from "@/lib/stats";
 import { pageMetadata, pageUrl } from "@/lib/seo";
 import { ShareButtons } from "@/components/ShareButtons";
@@ -53,8 +53,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function RecipientPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  if (!getRecipient(slug)) notFound();
-  const r = (await recipientsWithStats()).find((x) => x.slug === slug)!;
+  const base = getRecipient(slug);
+  if (!base) notFound();
+  // Closed appeals are left out of the lists, so fall back to the plain entry.
+  const r = (await recipientsWithStats()).find((x) => x.slug === slug) ?? base;
+  const closed = isClosed(r);
   const recent = await getStore()
     .recentDonations(slug, 8)
     .catch(() => []);
@@ -79,7 +82,7 @@ export default async function RecipientPage({ params }: { params: Params }) {
           <span className="tag">{r.country[locale]}</span>
           {r.sample && <span className="tag tag-sample">{t.sample}</span>}
         </div>
-        {r.emergency && (
+        {r.emergency && !closed && (
           <div className="emergency-banner">
             <strong>{t.emergencyTitle}</strong>
             <span>{isDirect(r) ? t.emergencyBody(fee) : t.emergencyReferralBody}</span>
@@ -148,7 +151,19 @@ export default async function RecipientPage({ params }: { params: Params }) {
         )}
       </article>
 
-      {r.payment.mode === "external" ? (
+      {closed ? (
+        <aside className="panel">
+          <h2>{locale === "ja" ? "受付は終了しました" : "This appeal has closed"}</h2>
+          <p>
+            {locale === "ja"
+              ? `この募金の受付は${r.closesOn!.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}で終了しました。ご支援ありがとうございました。`
+              : `This appeal stopped accepting gifts on ${new Date(`${r.closesOn}T00:00:00+09:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Tokyo" })}. Thank you for your support.`}
+          </p>
+          <Link href={disaster ? `/${locale}/disasters/${disaster.slug}` : `/${locale}#recipients`} className="btn btn-primary btn-block">
+            {locale === "ja" ? "受付中の寄付先を見る" : "See appeals still open"}
+          </Link>
+        </aside>
+      ) : r.payment.mode === "external" ? (
         <aside className="panel">
           <h2>{t.externalTitle}</h2>
           <p>{t.externalBody(r.payment.via[locale])}</p>

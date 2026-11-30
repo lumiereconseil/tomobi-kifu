@@ -39,8 +39,8 @@ edit("app/[locale]/recipients/[slug]/page.tsx", (s) =>
   s
     .replace('export const dynamic = "force-dynamic";', 'export const dynamic = "force-static";')
     .replace(
-      'import { getRecipient, isDirect, type Recipient } from "@/lib/recipients";',
-      'import { getRecipient, isDirect, recipients as allRecipients, type Recipient } from "@/lib/recipients";\nimport { locales } from "@/lib/i18n";\nexport function generateStaticParams() {\n  return locales.flatMap((locale) => allRecipients.map((r) => ({ locale, slug: r.slug })));\n}',
+      'import { getRecipient, isClosed, isDirect, type Recipient } from "@/lib/recipients";',
+      'import { allRecipients, getRecipient, isClosed, isDirect, type Recipient } from "@/lib/recipients";\nimport { locales } from "@/lib/i18n";\nexport function generateStaticParams() {\n  return locales.flatMap((locale) => allRecipients.map((r) => ({ locale, slug: r.slug })));\n}',
     ),
 );
 // Query-string filters need a server; the static home lists everything, split by region.

@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild every night so appeals past their closing date (closesOn) leave the lists.
+  schedule:
+    - cron: "5 15 * * *" # 00:05 JST
   workflow_dispatch:
 
 permissions:

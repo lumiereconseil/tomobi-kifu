@@ -72,3 +72,28 @@ describe("public listing", () => {
     vi.resetModules();
   });
 });
+
+describe("closing dates", () => {
+  it("are valid dates", async () => {
+    const { allRecipients } = await import("@/lib/recipients");
+    for (const r of allRecipients.filter((x) => x.closesOn)) expect(r.closesOn, r.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("close at the end of the last day in Japan time", async () => {
+    const { allRecipients, isClosed, todayInJapan } = await import("@/lib/recipients");
+    const r = allRecipients.find((x) => x.slug === "chiba-city-2026-flood-gienkin")!;
+    expect(r.closesOn).toBe("2026-11-30");
+    // 23:59 JST on 30 November is still open; 00:00 JST on 1 December is closed.
+    expect(isClosed(r, new Date("2026-11-30T14:59:00Z"))).toBe(false);
+    expect(isClosed(r, new Date("2026-11-30T15:00:00Z"))).toBe(true);
+    expect(todayInJapan(new Date("2026-11-30T15:00:00Z"))).toBe("2026-12-01");
+  });
+
+  it("keep closed pages reachable but out of the lists", async () => {
+    const { allRecipients, getRecipient, isClosed, recipients } = await import("@/lib/recipients");
+    for (const r of allRecipients) {
+      expect(getRecipient(r.slug)).toBe(r);
+      expect(recipients.includes(r)).toBe(!isClosed(r));
+    }
+  });
+});
