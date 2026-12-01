@@ -8,7 +8,7 @@ import { byPriority, recipients, type Recipient } from "@/lib/recipients";
 import { pageMetadata } from "@/lib/seo";
 
 /** Recipients that take international cards for Japanese disasters (Masa, 2026-10-27: overseas expansion). */
-const fromAbroadSlugs = ["globalgiving-jpf-kumamoto-2026", "globalgiving-civic-force-kumamoto-2026", "jrc-2026-kumamoto-earthquake"];
+const fromAbroadSlugs = ["globalgiving-civic-force-kumamoto-2026", "jrc-2026-kumamoto-earthquake"];
 /** Disaster guides for crises outside Japan. */
 const worldDisasterSlugs = ["nepal-2026-floods", "venezuela-2026-earthquake", "middle-east-crisis"];
 
@@ -59,8 +59,8 @@ export default async function GlobalPage({ params }: { params: Promise<{ locale:
         facts={[[ja ? "対象" : "Covers", ja ? "日本の被災地・海外の被災国" : "Japan's disaster areas and disaster-hit countries"]]}
         body={[
           {
-            ja: "海外にお住まいの方は、GlobalGiving（米国の寄付サイト）にある日本のNGOの窓口なら、海外発行のカードで熊本地震の被災地へ寄付できます。熊本県・熊本市・日本赤十字社の海外からの銀行送金の受付は、2026年10月30〜31日で終わりました。",
-            en: "If you live outside Japan, the appeals Japanese NGOs run on GlobalGiving (a US giving platform) accept international cards for the Kumamoto earthquake. International bank transfers to Kumamoto Prefecture, Kumamoto City and the Japanese Red Cross closed on 30–31 October 2026.",
+            ja: "海外にお住まいの方は、GlobalGiving（米国の寄付サイト）にある Civic Force の窓口なら、海外発行のカードで熊本地震の被災地へ寄付できます。熊本県・熊本市・日本赤十字社の海外からの銀行送金の受付は、2026年10月30〜31日で終わりました。",
+            en: "If you live outside Japan, Civic Force's appeal on GlobalGiving (a US giving platform) accepts international cards for the Kumamoto earthquake. International bank transfers to Kumamoto Prefecture, Kumamoto City and the Japanese Red Cross closed on 30–31 October 2026.",
           },
           {
             ja: "日本から世界の被災地へは、日本の認定NPOなどに円で寄付すると寄附金控除の対象になる場合があります。現地の小さな団体を支えたい場合は、GlobalGiving の基金も選べます。日本の決済サービスは海外の団体へ直接入金できないため、当サイトはどちらも公式ページへのご案内のみ行い、寄付金を預かりません。",
