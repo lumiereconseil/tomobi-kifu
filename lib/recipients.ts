@@ -833,28 +833,6 @@ const listed: Recipient[] = [
     emoji: "🌊",
   },
 
-  // verified 2026-10-15: https://www.jrc.or.jp/contribute/help/2026nepal/
-  // Page says 受付期間「2026年９月３日（木）から 2026年11月30日（月）まで」 for the 2026年ネパール洪水救援金.
-  {
-    slug: "jrc-nepal-floods-2026",
-    category: "disaster",
-    region: "world",
-    country: { ja: "ネパール", en: "Nepal" },
-    name: { ja: "日本赤十字社（2026年ネパール洪水救援金）", en: "Japanese Red Cross Society – 2026 Nepal Floods Relief" },
-    summary: {
-      ja: "ネパール北部の土石流・洪水被害に対する赤十字の救援・復興活動を支える救援金です。",
-      en: "A relief fund supporting Red Cross relief and recovery work after the debris flow and floods in northern Nepal.",
-    },
-    description: {
-      ja: "日本赤十字社が2026年9月3日から11月30日まで受け付けている、ネパール向けの海外救援金です。2026年8月26日の大規模土石流で被害を受けたラスワ郡・ヌワコット郡・ダディン郡などで、ネパール赤十字社や国際赤十字の救援・復興活動に充てられます。",
-      en: "This is the Japanese Red Cross Society's overseas relief fund for Nepal, open from 3 September to 30 November 2026. It funds relief and recovery work by the Nepal Red Cross Society and the international Red Cross in districts such as Rasuwa, Nuwakot and Dhading, hit by the debris flow of 26 August 2026.",
-    },
-    ...referral,
-    payment: { mode: "external", url: "https://www.jrc.or.jp/contribute/help/2026nepal/", via: { ja: "団体の公式寄付ページ", en: "the organisation's official donation page" } },
-    emergency: { since: "2026-08-26" },
-    emoji: "⛑️",
-  },
-
   // verified 2026-10-15: https://www.unicef.or.jp/kinkyu/venezuela/
   // Live 「ベネズエラ地震 緊急募金」 page with payment options; quakes of 2026-06-24, situation figures as of 8月3日, no end date.
   {
