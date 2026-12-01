@@ -61,7 +61,6 @@ export const disasters: Disaster[] = [
       "japan-heart-kumamoto-earthquake-2026",
       "world-vision-japan-kumamoto-2026",
       "save-the-children-japan-kumamoto-2026",
-      "globalgiving-jpf-kumamoto-2026",
       "globalgiving-civic-force-kumamoto-2026",
     ],
     active: true,
@@ -147,15 +146,15 @@ export const disasters: Disaster[] = [
     },
     body: [
       {
-        ja: "2026年8月26日、ネパール中部で大規模な土石流が起き、北部でも洪水と土石流の被害が出ました。日本から寄付できる窓口として、ジャパン・プラットフォーム、CWS Japan、日本赤十字社、JAFS、シャンティ国際ボランティア会、グッドネーバーズ・ジャパンがあります。",
-        en: "A large debris flow struck central Nepal on 26 August 2026, and floods and debris flows also hit the north. You can give from Japan through Japan Platform, CWS Japan, the Japanese Red Cross, JAFS, the Shanti Volunteer Association and Good Neighbors Japan.",
+        ja: "2026年8月26日、ネパール中部で大規模な土石流が起き、北部でも洪水と土石流の被害が出ました。日本から寄付できる窓口として、ジャパン・プラットフォーム、CWS Japan、JAFS、シャンティ国際ボランティア会、グッドネーバーズ・ジャパンがあります。",
+        en: "A large debris flow struck central Nepal on 26 August 2026, and floods and debris flows also hit the north. You can give from Japan through Japan Platform, CWS Japan, JAFS, the Shanti Volunteer Association and Good Neighbors Japan.",
       },
       {
-        ja: "日本赤十字社の救援金の受付は2026年11月30日までです。",
-        en: "The Japanese Red Cross appeal is open until 30 November 2026.",
+        ja: "日本赤十字社の2026年ネパール洪水救援金は、2026年11月30日で受付を終えました。",
+        en: "The Japanese Red Cross appeal closed on 30 November 2026.",
       },
     ],
-    recipientSlugs: ["jpf-nepal-debris-flow-2026", "cws-japan-nepal-floods-2026", "jrc-nepal-floods-2026", "jafs-nepal-debris-flow-2026", "sva-nepal-floods-2026", "good-neighbors-japan-nepal-floods-2026", "globalgiving-nepal-flood-relief-fund"],
+    recipientSlugs: ["jpf-nepal-debris-flow-2026", "cws-japan-nepal-floods-2026", "jafs-nepal-debris-flow-2026", "sva-nepal-floods-2026", "good-neighbors-japan-nepal-floods-2026", "globalgiving-nepal-flood-relief-fund"],
     active: true,
     emoji: "🏔️",
   },
