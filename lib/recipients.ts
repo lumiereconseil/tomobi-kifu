@@ -830,36 +830,13 @@ const listed: Recipient[] = [
       en: "Delivers shelter materials, food, and water and sanitation support to people hit by floods and debris flows in northern Nepal.",
     },
     description: {
-      ja: "CWS Japanは、国内外で災害対応と防災支援を行う東京のNPOです。寄付は、2026年8月26日から続くネパール北部の洪水・土石流への緊急支援に充てられ、現地政府やパートナー団体と連携してシェルター資材、食料、水・衛生の支援を行います（寄付フォームの備考欄に「ネパール洪水」と記入してください）。2026年10月22日から、CWS Japan はシステムの不具合のためオンライン寄付を止めています。寄付したい場合は public@cwsjapan.jp か 03-6457-6840 へ連絡してください。",
-      en: "CWS Japan is a Tokyo-based NPO working on disaster response and disaster risk reduction in Japan and abroad. Donations fund its emergency response to the floods and debris flows in northern Nepal that began on 26 August 2026, providing shelter materials, food, and water and sanitation support with the Nepali government and local partners (write \"ネパール洪水\" in the remarks field of the form). Since 22 October 2026 CWS Japan has paused online donations because of a system vulnerability; to give, contact public@cwsjapan.jp or +81 3-6457-6840.",
+      ja: "CWS Japanは、国内外で災害対応と防災支援を行う東京のNPOです。寄付は、2026年8月26日から続くネパール北部の洪水・土石流への緊急支援に充てられ、現地政府やパートナー団体と連携してシェルター資材、食料、水・衛生の支援を行います（寄付フォームの備考欄に「ネパール洪水」と記入してください）。",
+      en: "CWS Japan is a Tokyo-based NPO working on disaster response and disaster risk reduction in Japan and abroad. Donations fund its emergency response to the floods and debris flows in northern Nepal that began on 26 August 2026, providing shelter materials, food, and water and sanitation support with the Nepali government and local partners (write \"ネパール洪水\" in the remarks field of the form).",
     },
     ...referral,
     payment: { mode: "external", url: "https://www.cwsjapan.org/project/2026_nepal_floods/", via: { ja: "団体の公式寄付ページ", en: "the organisation's official donation page" } },
     emergency: { since: "2026-08-26" },
     emoji: "🌊",
-  },
-
-  // verified 2026-10-15: https://www.jrc.or.jp/contribute/help/2026nepal/
-  // Page says 受付期間「2026年９月３日（木）から 2026年11月30日（月）まで」 for the 2026年ネパール洪水救援金.
-  {
-    slug: "jrc-nepal-floods-2026",
-    category: "disaster",
-    region: "world",
-    country: { ja: "ネパール", en: "Nepal" },
-    name: { ja: "日本赤十字社（2026年ネパール洪水救援金）", en: "Japanese Red Cross Society – 2026 Nepal Floods Relief" },
-    summary: {
-      ja: "ネパール北部の土石流・洪水被害に対する赤十字の救援・復興活動を支える救援金です。",
-      en: "A relief fund supporting Red Cross relief and recovery work after the debris flow and floods in northern Nepal.",
-    },
-    description: {
-      ja: "日本赤十字社が2026年9月3日から11月30日まで受け付けている、ネパール向けの海外救援金です。2026年8月26日の大規模土石流で被害を受けたラスワ郡・ヌワコット郡・ダディン郡などで、ネパール赤十字社や国際赤十字の救援・復興活動に充てられます。",
-      en: "This is the Japanese Red Cross Society's overseas relief fund for Nepal, open from 3 September to 30 November 2026. It funds relief and recovery work by the Nepal Red Cross Society and the international Red Cross in districts such as Rasuwa, Nuwakot and Dhading, hit by the debris flow of 26 August 2026.",
-    },
-    ...referral,
-    payment: { mode: "external", url: "https://www.jrc.or.jp/contribute/help/2026nepal/", via: { ja: "団体の公式寄付ページ", en: "the organisation's official donation page" } },
-    emergency: { since: "2026-08-26" },
-    closesOn: "2026-11-30",
-    emoji: "⛑️",
   },
 
   // verified 2026-10-15: https://www.unicef.or.jp/kinkyu/venezuela/
@@ -1113,27 +1090,6 @@ const listed: Recipient[] = [
   },
 
   // ===== DOMESTIC (region: "japan") =====
-
-  // verified 2026-10-27: https://www.globalgiving.org/projects/emergency-response-to-kumamoto-earthquake-2026/ — Japan Platform (Chiyoda-ku), donate buttons live, $772 of $200,000.
-  {
-    slug: "globalgiving-jpf-kumamoto-2026",
-    category: "disaster",
-    region: "japan",
-    country: { ja: "日本", en: "Japan" },
-    name: { ja: "ジャパン・プラットフォーム（熊本地震 海外からの寄付窓口）", en: "Japan Platform – Kumamoto Earthquake 2026 (give from abroad)" },
-    summary: {
-      ja: "海外発行のカードで、熊本地震の被災者を支援する日本のNGOの活動に寄付できます。",
-      en: "Give with an international card to Japanese NGOs helping survivors of the Kumamoto earthquake.",
-    },
-    description: {
-      ja: "ジャパン・プラットフォーム（JPF）が GlobalGiving に開設した、2026年7月28日の熊本地震の緊急支援プロジェクトです。猛暑と避難生活の中での二次被害を防ぐため、女性や高齢者向けの衛生用品、食事、発電機や仮設トイレなどに充てられます。海外にお住まいの方や、海外の友人に寄付を呼びかけるときに向いています。",
-      en: "Japan Platform's (JPF) emergency appeal on GlobalGiving for the earthquake of 28 July 2026 in Kumamoto. It funds sanitary products for women and older people, meals, generators, portable toilets and more, to prevent further harm in the heat and in evacuation life. A good option if you live outside Japan or want to invite friends abroad to give.",
-    },
-    ...referral,
-    payment: { mode: "external", url: "https://www.globalgiving.org/projects/emergency-response-to-kumamoto-earthquake-2026/", via: { ja: "GlobalGiving（海外カード対応の寄付サイト）", en: "GlobalGiving (accepts international cards)" } },
-    emergency: { since: "2026-07-28" },
-    emoji: "🌏",
-  },
 
   // verified 2026-10-27: https://www.globalgiving.org/projects/z2026-kumamoto-earthquake-response/ — Civic Force (Shibuya-ku), project #78486, donate buttons live.
   {
