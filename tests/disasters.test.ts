@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { disasterFor, disasterRecipients, disasters, getDisaster } from "@/lib/disasters";
-import { recipients } from "@/lib/recipients";
+import { allRecipients, isClosed, recipients } from "@/lib/recipients";
 
 describe("disaster guides", () => {
   it("only reference listed recipients", () => {
-    const slugs = new Set(recipients.map((r) => r.slug));
+    // Closed appeals stay referenced but drop out of the list on their own.
+    const bySlug = new Map(allRecipients.map((r) => [r.slug, r]));
     for (const d of disasters) {
-      for (const s of d.recipientSlugs) expect(slugs.has(s), `${d.slug} -> ${s}`).toBe(true);
-      expect(disasterRecipients(d).length).toBe(d.recipientSlugs.length);
+      for (const s of d.recipientSlugs) expect(bySlug.has(s), `${d.slug} -> ${s}`).toBe(true);
+      const open = d.recipientSlugs.filter((s) => !isClosed(bySlug.get(s)!));
+      expect(disasterRecipients(d).length).toBe(open.length);
     }
   });
 
@@ -40,7 +42,7 @@ describe("home campaigns", () => {
     for (const d of featured) {
       for (const p of d.campaign!.picks) {
         expect(d.recipientSlugs).toContain(p.slug);
-        expect(recipients.find((r) => r.slug === p.slug)?.payment.mode).toBe("external");
+        expect(allRecipients.find((r) => r.slug === p.slug)?.payment.mode).toBe("external");
       }
     }
   });
